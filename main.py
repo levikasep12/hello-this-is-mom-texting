@@ -27,6 +27,8 @@ def validate(line: str) -> None:
         raise ValueError("entry must be a single line")
     if not line.strip():
         raise ValueError("entry must not be empty")
+    if line != line.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     if len(line) > MAX_CHARS:
         raise ValueError(f"entry is {len(line)} chars, max {MAX_CHARS}")
 
